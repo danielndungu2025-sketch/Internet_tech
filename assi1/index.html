@@ -1,0 +1,47 @@
+<html>
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<title>Welcome</title>
+</head>
+<body>
+	<h2><u>Tell us a bit about yourself.</u></h2>
+	<form method="post">	
+		<label for="p_name">Name:</label>
+		<input type="text" name="person_name" id="p_name" required><br>
+
+		<label for="p_age">Age:</label>
+		<input type="number" name="person_age" id="p_age" required><br>
+
+		<label><strong>Good at Python?</strong></label><br>
+		<label for="pyes">Yes</label>
+		<input type="radio" name="python" id="pyes" value="1">
+		<label for="pyno">No</label>
+		<input type="radio" name="python" id="pyno" value="1"><br>
+
+		<label><strong>Good at Javascript?</strong></label><br>
+		<label for="jsyes">Yes</label>
+		<input type="radio" name="javascript" id="jsyes" value="1">
+		<label for="jsno">No</label>
+		<input type="radio" name="javascript" id="jsno" value="1"><br>
+		<button type="submit" onclick="show();">Greet</button>
+	</form>
+	<script>
+		function show(){
+			let greet_name=document.getElementById("p_name").value;
+			let greet_age=document.getElementById("p_age").value;
+			let age_stat= document.getElementById("p_age").value<=18?"young":"old";
+
+			console.log(document.querySelector("#pyes").value);
+			let age=document.querySelector("#p_age").value;
+
+			let pymes= `${document.querySelector("#pyes").checked?"I see you are good at python. Nice":document.querySelector("#pyno").checked?age+" isn't too "+age_stat+" to learn Python" : "You should probably select an option for python"}`;
+			
+			let jsmes=`${document.querySelector("#jsyes").checked?document.querySelector("#pyes").checked?"You are good at Javascript too? Damn what an engineer":"You are pretty good at Javascript though. Respect":document.querySelector("#jsno").checked?document.querySelector("#pyno").checked?"You should give Javascript a shot too as well while your at it":age+" isn't too "+age_stat+" to start Javascript too you know":"You should probably select an option for javascript"}`;
+
+			alert(`Hi ${greet_name}.\n${pymes}.\n${jsmes}.`);
+		}
+
+	</script>
+</body>
+</html>
